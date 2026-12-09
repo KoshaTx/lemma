@@ -22,6 +22,8 @@ cuda12 = ["cupy-cuda12x>=13", "nvidia-cuda-nvrtc-cu12", "nvidia-cuda-runtime-cu1
 # JAX candidates (lemma.xla): jax lowers them to StableHLO, jaxlib's MLIR parses it, XLA runs it.
 # For XLA on an NVIDIA GPU install jax's own CUDA extra as well (jax[cuda13]).
 xla = ["jax>=0.12"]
+# Apple Silicon Metal / MPS backend (uses torch.mps.compile_shader for native .metal execution).
+metal = ["torch>=2.6"]
 dev = ["pytest>=8"]
 
 [project.scripts]
